@@ -1,0 +1,89 @@
+\documentclass[a4paper,12pt]{article}
+% Package to make citations superscrit with brackets
+\usepackage[super,square]{natbib}
+% Package to change margin size
+\usepackage{anysize}
+\marginsize{2cm}{2cm}{1cm}{2cm}
+% Package to make headers
+\usepackage{fancyhdr}
+\renewcommand{\headrulewidth}{0pt}
+% Package for highligths
+\usepackage{soul}
+% Colors for the references links
+\usepackage[dvipsnames]{xcolor}
+% Package to link references
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=CadetBlue,
+    filecolor=CadetBlue,      
+    urlcolor=CadetBlue,
+}
+% Package for multicolumn
+\usepackage{multicol}
+% Package for removing paragraph identations
+\usepackage{parskip}
+\setlength\columnsep{18pt}
+% Sets bastract
+\renewenvironment{abstract}
+ {\par\noindent\textbf{\abstractname}\ \ignorespaces \\}
+ {\par\noindent\medskip}
+
+% to use images
+\usepackage{graphicx}
+%to use tables
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{realboxes}
+ 
+\begin{document}
+% Makes header
+\pagestyle{fancy}
+\thispagestyle{empty}
+\fancyhead[R]{\textit{BYU CREATE Lab}}
+\fancyhead[L]{}
+% Makes footnotes with an asterisk
+\renewcommand*{\thefootnote}{\fnsymbol{footnote}}
+\begin{center}
+
+% header page:
+\Large{\textbf{Prospectus Preparation Paper}}
+
+\textbf{Where is Binder Jetting Now?}
+
+\vspace{3.0cm}
+Prepared by Madsen Evans
+\newpage
+
+%table of contents on its own page
+\normalsize
+\tableofcontents
+\newpage
+
+% Executive Summary on its own page
+\input{./sections/0_section.tex}
+\newpage
+
+%\Large{\textbf{Analysis of a Frying Pan}}
+%\vspace{0.4cm}
+%\normalsize
+%\\ Emily Murray, Madsen Evans \\
+%\vspace{0.1cm}
+%\textit{ME EN 372 Section 004}
+%\medskip
+%\normalsize
+\end{center}
+%{\color{gray}\hrule}
+%\vspace{0.4cm}
+%\begin{abstract}
+%\input{./abstract.tex}
+%\end{abstract}
+%{\color{gray}\hrule}
+\medskip
+\input{./sections/1_intro.tex}
+\newpage
+\bibliographystyle{plain}
+\bibliography{references, backend=bibtex}
+\end{document}
